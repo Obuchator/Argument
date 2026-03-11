@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Тест: Структура аргументации</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f6f9fc 0%, #e6f0f5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            line-height: 1.5;
+            color: #1a2b3e;
+        }
+
+        .test-card {
+            max-width: 680px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 36px;
+            box-shadow: 0 20px 40px -12px rgba(0,20,40,0.35), 0 4px 18px rgba(0,0,0,0.08);
+            padding: 28px 22px;
+            border: 1px solid rgba(255,255,255,0.5);
+            transition: all 0.2s ease;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1d2b3f, #2c3e5e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid rgba(52, 152, 219, 0.3);
+        }
+
+        .subhead {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #3b4e66;
+            margin-bottom: 24px;
+            background: #eef3f7;
+            padding: 12px 18px;
+            border-radius: 28px;
+            display: inline-block;
+            width: auto;
+            backdrop-filter: blur(4px);
+        }
+
+        .question {
+            background: white;
+            border-radius: 28px;
+            padding: 22px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 14px rgba(0, 12, 24, 0.06);
+            border: 1px solid rgba(180, 200, 220, 0.3);
+            transition: box-shadow 0.2s;
+        }
+
+        .question:hover {
+            box-shadow: 0 10px 22px rgba(32, 64, 96, 0.1);
+        }
+
+        .q-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            color: #0a1a2a;
+            padding-right: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .q-num {
+            background: #2b3f59;
+            color: white;
+            border-radius: 40px;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            background: #f1f6fa;
+            border-radius: 30px;
+            padding: 12px 20px;
+            border: 1.5px solid transparent;
+            transition: background 0.15s, border-color 0.15s;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .option.selected {
+            background: #d8e8f5;
+            border-color: #2c7eb6;
+            box-shadow: 0 4px 10px rgba(0, 100, 180, 0.15);
+        }
+
+        .option input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #7f9bb3;
+            border-radius: 50%;
+            margin-top: 2px;
+            flex-shrink: 0;
+            transition: 0.1s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .option input[type="radio"]:checked {
+            border-color: #1d6f9c;
+            background-color: #1d6f9c;
+            box-shadow: inset 0 0 0 5px white, 0 0 0 2px #1d6f9c;
+        }
+
+        .option label {
+            flex: 1;
+            cursor: pointer;
+            color: #152b3c;
+            font-weight: 450;
+            line-height: 1.4;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 28px 0 16px;
+            justify-content: center;
+        }
+
+        .btn {
+            background: white;
+            border: none;
+            border-radius: 60px;
+            padding: 16px 28px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: #1a3349;
+            box-shadow: 0 4px 12px rgba(0, 30, 60, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.15s;
+            flex: 1 1 auto;
+            min-width: 160px;
+            border: 1px solid rgba(70, 130, 180, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-primary {
+            background: #1f3c5c;
+            color: white;
+            box-shadow: 0 10px 22px -8px #0f2a40;
+            border: 1px solid #4576a8;
+        }
+
+        .btn-primary:active {
+            background: #12304b;
+            transform: scale(0.97);
+        }
+
+        .btn-secondary:active {
+            background: #e2eaf1;
+            transform: scale(0.97);
+        }
+
+        .result-block {
+            background: linear-gradient(135deg, #eaf3fb, #dde9f3);
+            border-radius: 38px;
+            padding: 26px 22px;
+            margin-top: 24px;
+            border: 2px solid white;
+            box-shadow: inset 0 2px 8px rgba(255,255,255,0.8), 0 10px 20px rgba(0,22,44,0.1);
+        }
+
+        .score-badge {
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #0a2b44;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .score-badge span {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #2f5575;
+        }
+
+        .feedback-text {
+            background: rgba(255,255,255,0.6);
+            border-radius: 28px;
+            padding: 22px;
+            margin: 18px 0 12px;
+            font-size: 1.05rem;
+            border-left: 6px solid #226699;
+            color: #021c2f;
+        }
+
+        .footnote {
+            color: #3a5b79;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: 22px;
+            opacity: 0.8;
+        }
+
+        /* смартфонные тонкости */
+        @media (max-width: 480px) {
+            .test-card {
+                padding: 18px 14px;
+                border-radius: 28px;
+            }
+            .question {
+                padding: 16px 14px;
+            }
+            .option {
+                padding: 12px 14px;
+                gap: 12px;
+            }
+            .btn {
+                padding: 14px 18px;
+                font-size: 1rem;
+                min-width: 140px;
+            }
+            .q-title {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="test-card">
+        <h1>🧠 Структура аргументации</h1>
+        <div class="subhead">10 вопросов · предтренинговая оценка</div>
+
+        <!-- Контейнер вопросов -->
+        <div id="questionsContainer"></div>
+
+        <!-- Кнопки управления -->
+        <div class="action-buttons">
+            <button class="btn btn-secondary" id="resetBtn" type="button">⟲ Сбросить</button>
+            <button class="btn btn-primary" id="checkBtn" type="button">✓ Показать результат</button>
+        </div>
+
+        <!-- Блок результата (скрыт изначально) -->
+        <div id="resultBox" class="result-block" style="display: none;"></div>
+        <div class="footnote">Выберите один вариант на каждый вопрос</div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- Данные теста: вопросы, варианты, правильные ответы (индексы с 0) ----------
+            const questions = [
+                {
+                    text: "Какова классическая трехчастная структура любого доказательства?",
+                    options: [
+                        "Вступление, основная часть, заключение.",
+                        "Тезис (что доказываем), Аргумент (чем доказываем), Демонстрация (связь между ними).",
+                        "Проблема, решение, выгода.",
+                        "Факт, эмоция, призыв к действию."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "Что в структуре аргументации называется «Тезисом»?",
+                    options: [
+                        "Любое высказывание собеседника в споре.",
+                        "Яркий пример, подтверждающий теорию.",
+                        "Положение или мысль, истинность которой требуется доказать.",
+                        "Краткое резюме в конце выступления."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "Вам нужно доказать, что «новый софт повысит производительность отдела». Вы говорите: «После внедрения CRM в отделе продаж время обработки заявки сократилось с 15 до 5 минут». Какую роль в структуре играет это предложение?",
+                    options: [
+                        "Это тезис.",
+                        "Это аргумент (довод).",
+                        "Это демонстрация (логическая связка).",
+                        "Это риторический вопрос."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "Что означает термин «Демонстрация» в структуре аргументации?",
+                    options: [
+                        "Показ презентации или графика на экране.",
+                        "Логическая связка, показывающая, как из аргумента следует тезис.",
+                        "Эмоциональная подача материала для привлечения внимания.",
+                        "Описание личного опыта спикера."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "Выберите вариант, где структура «Тезис — Аргумент — Демонстрация» выстроена верно.",
+                    options: [
+                        "Аргумент: «Код содержит ошибки». Демонстрация: «Ошибки ведут к сбоям». Тезис: «Наш программист — плохой специалист».",
+                        "Тезис: «Наш программист — плохой специалист». Аргумент: «Код содержит ошибки». Демонстрация: «Наличие ошибок в коде — признак низкой квалификации».",
+                        "Демонстрация: «Признак низкой квалификации — ошибки». Тезис: «Код содержит ошибки». Аргумент: «Программист плохой».",
+                        "Тезис: «Код содержит ошибки». Аргумент: «Программист плохой». Демонстрация: «Он плохой, потому что я так думаю»."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "Если ваш собеседник говорит: «Этот проект провальный, потому что предыдущий проект нашей компании тоже был провальным». Какая ошибка в структуре аргумента здесь допущена?",
+                    options: [
+                        "Нарушен тезис (подмена понятия).",
+                        "Слабый аргумент (ложная аналогия).",
+                        "Отсутствует демонстрация (логический скачок).",
+                        "Слишком длинное вступление."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "Что означает правило «Тезис должен оставаться неизменным на протяжении всего доказательства»?",
+                    options: [
+                        "Нельзя менять тему разговора.",
+                        "Нельзя использовать чужие аргументы.",
+                        "Нельзя подменять одну мысль другой в процессе спора.",
+                        "Нельзя говорить слишком быстро."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "Вы говорите: «Нам нужно нанять дизайнера (Тезис 1). Во-первых, текущая верстка выглядит непрофессионально (Аргумент А). Во-вторых, это увеличит конверсию сайта (Аргумент Б). Следовательно, нам нужен дизайнер (повтор Тезиса 1)». Как называется такая структура?",
+                    options: [
+                        "Дедуктивный метод (от общего к частному).",
+                        "Простая многоаргументная структура (тезис — несколько аргументов).",
+                        "Индуктивный метод (от частного к общему).",
+                        "Сократический диалог."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "Что такое «восходящая» и «нисходящая» структура аргументации?",
+                    options: [
+                        "Восходящая: слабые аргументы в начале, сильные в конце. Нисходящая: сильные аргументы в начале, слабые в конце.",
+                        "Восходящая: аргументы к деньгам. Нисходящая: аргументы к чувствам.",
+                        "Восходящая: аргументы от авторитета. Нисходящая: аргументы от логики.",
+                        "Восходящая: устная речь. Нисходящая: письменная речь."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "Что означает требование к аргументам: «Аргументы должны быть достаточными для тезиса»?",
+                    options: [
+                        "Аргументов должно быть больше трех.",
+                        "Совокупность аргументов должна быть такой, чтобы из них с необходимостью вытекал тезис.",
+                        "Каждый аргумент должен быть напечатан крупным шрифтом.",
+                        "Аргументы должны нравиться собеседнику."
+                    ],
+                    correct: 1
+                }
+            ];
+
+            // Ключ правильных ответов (0-based индексы)
+            const correctAnswers = questions.map(q => q.correct);
+            const totalQuestions = questions.length;
+
+            // Состояние выбранных ответов (null - не выбран)
+            let selected = new Array(totalQuestions).fill(null);
+
+            // DOM элементы
+            const container = document.getElementById('questionsContainer');
+            const resultBox = document.getElementById('resultBox');
+            const checkBtn = document.getElementById('checkBtn');
+            const resetBtn = document.getElementById('resetBtn');
+
+            // Функция рендера вопросов
+            function renderQuestions() {
+                let htmlStr = '';
+                questions.forEach((q, idx) => {
+                    const questionNumber = idx + 1;
+                    const optionsHtml = q.options.map((opt, optIdx) => {
+                        const isChecked = (selected[idx] === optIdx);
+                        const selectedClass = isChecked ? 'selected' : '';
+                        return `
+                            <div class="option ${selectedClass}" data-q="${idx}" data-opt="${optIdx}">
+                                <input type="radio" name="q${idx}" id="q${idx}_opt${optIdx}" value="${optIdx}" ${isChecked ? 'checked' : ''}>
+                                <label for="q${idx}_opt${optIdx}">${opt}</label>
+                            </div>
+                        `;
+                    }).join('');
+
+                    htmlStr += `
+                        <div class="question" id="q-${idx}">
+                            <div class="q-title"><span class="q-num">${questionNumber}</span> ${q.text}</div>
+                            <div class="options">
+                                ${optionsHtml}
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = htmlStr;
+
+                // Навесить обработчики на option (чтобы при клике на div отмечать радио)
+                document.querySelectorAll('.option').forEach(div => {
+                    div.addEventListener('click', function(e) {
+                        // Если кликнули на сам input, не дублируем, но обработчик сработает.
+                        // Но чтобы точно отметить, используем радио.
+                        const radio = this.querySelector('input[type="radio"]');
+                        if (radio) {
+                            radio.checked = true;
+                            // вручную вызываем событие change
+                            const event = new Event('change', { bubbles: true });
+                            radio.dispatchEvent(event);
+                        }
+                    });
+                });
+
+                // обработчики изменения радио
+                document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.addEventListener('change', function(e) {
+                        const qIdx = parseInt(this.name.substring(1)); // name="q0" -> 0
+                        const optVal = parseInt(this.value);
+                        if (!isNaN(qIdx) && !isNaN(optVal)) {
+                            selected[qIdx] = optVal;
+                            // обновляем класс selected у option
+                            const parentDiv = this.closest('.option');
+                            if (parentDiv) {
+                                // Убираем selected у всех option этого вопроса
+                                const containerQ = document.getElementById(`q-${qIdx}`);
+                                if (containerQ) {
+                                    containerQ.querySelectorAll('.option').forEach(opt => {
+                                        opt.classList.remove('selected');
+                                    });
+                                }
+                                parentDiv.classList.add('selected');
+                            }
+                        }
+                    });
+                });
+            }
+
+            // подсчет правильных
+            function calculateScore() {
+                let correctCount = 0;
+                for (let i = 0; i < totalQuestions; i++) {
+                    if (selected[i] !== null && selected[i] === correctAnswers[i]) {
+                        correctCount++;
+                    }
+                }
+                return correctCount;
+            }
+
+            // получение обратной связи по баллам
+            function getFeedback(score) {
+                if (score >= 9) {
+                    return {
+                        title: "🏆 Структурный аналитик",
+                        description: "Отличное понимание логики! Вы четко различаете тезис, аргумент и демонстрацию, понимаете требования к их формулировкам. Ваша сильная сторона — умение строить доказательства. На тренинге рекомендуем обратить внимание на 'гибкую' структуру: как подстраивать свою логическую цепочку под возражения оппонента и как сохранять структуру в условиях жестких переговоров. Будьте наставником для коллег в групповых заданиях."
+                    };
+                } else if (score >= 6) {
+                    return {
+                        title: "📘 Понимающий логику",
+                        description: "Хорошая база. Вы интуитивно чувствуете, как строить речь, и знаете основные элементы структуры. Однако иногда допускаете 'логические скачки' (провалы в демонстрации) или путаете силу аргументов. На тренинге мы потренируемся в построении жестких логических конструкций и научимся проверять свои доводы на 'достаточность'. Практические упражнения помогут вам закрепить структуру на автоматическом уровне."
+                    };
+                } else if (score >= 3) {
+                    return {
+                        title: "🌀 Хаотичный доказатель",
+                        description: "Вы прошли тест честно, и это главное. Результаты показывают, что обычно вы строите аргументацию 'как получится' — отталкиваясь от эмоций, примеров или давления, а не от четкой схемы. Из-за этого оппоненту бывает сложно уловить суть вашей мысли, даже если она верна. Хорошая новость: структура — это самый простой навык для тренировки. На тренинге мы разберем 'скелет' идеального убеждения, и вы научитесь говорить так, что вас будет невозможно не понять."
+                    };
+                } else {
+                    return {
+                        title: "🌱 Новичок в структуре",
+                        description: "Спасибо за прохождение теста. Результат ожидаем, если вы никогда не изучали логику или теорию аргументации специально. Часто в жизни мы спорим хаотично: 'это плохо, потому что плохо'. Предстоящий тренинг будет особенно полезен для вас. Мы начнем с самых азов: как сформулировать главную мысль (тезис) так, чтобы она была понятна, и как подобрать к ней железобетонные аргументы. Вы удивитесь, как меняется отношение людей, когда ваша речь обретает структуру."
+                    };
+                }
+            }
+
+            // отображение результата
+            function showResult() {
+                // Проверим, на все ли вопросы даны ответы
+                const missing = selected.reduce((acc, val, idx) => acc + (val === null ? 1 : 0), 0);
+                if (missing > 0) {
+                    alert(`Вы ответили не на все вопросы. Пропущено: ${missing}`);
+                    return;
+                }
+
+                const score = calculateScore();
+                const feedback = getFeedback(score);
+                resultBox.style.display = 'block';
+                resultBox.innerHTML = `
+                    <div class="score-badge">
+                        ${score} / ${totalQuestions} <span>баллов</span>
+                    </div>
+                    <div class="feedback-text">
+                        <strong>🧩 ${feedback.title}</strong><br><br>
+                        ${feedback.description}
+                    </div>
+                    <p style="color: #1e4762; margin-top: 12px;">✨ Рекомендация: используйте результат как точку роста на тренинге.</p>
+                `;
+
+                // Плавный скролл к результату (не обязательно, но приятно)
+                resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            // полный сброс
+            function resetTest() {
+                selected = new Array(totalQuestions).fill(null);
+                renderQuestions();
+                resultBox.style.display = 'none';
+            }
+
+            // Инициализация
+            renderQuestions();
+
+            // обработчики кнопок
+            checkBtn.addEventListener('click', showResult);
+            resetBtn.addEventListener('click', resetTest);
+
+            // дополнительно: мобильная адаптация через viewport уже есть, но небольшая хитрость: убираем hover на тач-устройствах (css достаточно)
+        })();
+    </script>
+</body>
+</html>
